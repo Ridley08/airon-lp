@@ -3,512 +3,191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AIron – AIパーソナルトレーナー（架空サービス）</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <title>AIron | 仕事帰りのAIパーソナルトレーニング</title>
+  <meta name="description" content="仕事帰りの30分に、前回の記録を活かす。AIronのトレーニングメニュー、アプリ画面、料金プランをご紹介します。">
+  <meta name="theme-color" content="#101010">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    /* ===== RESET & BASE ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --red: #e60012;
-      --red-bright: #ff2230;
-      --red-dark: #b3000e;
-      --black: #0a0a0a;
-      --bg: #0d0d0d;
-      --panel: #161616;
-      --panel2: #1c1c1c;
-      --line: rgba(255,255,255,0.08);
-      --text: #f4f4f5;
-      --muted: #9c9ca3;
-      --radius: 14px;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Noto Sans JP', 'Inter', 'Hiragino Kaku Gothic ProN', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    h1, h2, h3 { line-height: 1.2; letter-spacing: 0.01em; }
-
-    /* ===== UTILITIES ===== */
-    .red { color: var(--red); }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    .section-eyebrow {
-      color: var(--red);
-      font-family: 'Inter', sans-serif;
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.32em;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .section-heading {
-      font-size: clamp(1.9rem, 4.2vw, 2.9rem);
-      font-weight: 900;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .section-lead {
-      color: var(--muted);
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 56px;
-      font-size: 1rem;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 1rem;
-      padding: 16px 30px; border-radius: 8px;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-      cursor: pointer; border: none; font-family: inherit;
-    }
-    .btn-red {
-      background: var(--red); color: #fff;
-      box-shadow: 0 10px 30px rgba(230,0,18,0.35);
-    }
-    .btn-red:hover { background: var(--red-bright); transform: translateY(-2px); box-shadow: 0 14px 38px rgba(230,0,18,0.5); }
-    .btn-dark {
-      background: rgba(255,255,255,0.06); color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
-    }
-    .btn-dark:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
-    .btn .arrow { font-size: 0.9rem; }
-
-    /* ===== HEADER ===== */
-    header {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(10,10,10,0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      max-width: 1280px; margin: 0 auto; padding: 16px 32px;
-    }
-    .brand { display: flex; flex-direction: column; line-height: 1; }
-    .brand .name {
-      font-family: 'Inter', sans-serif; font-weight: 900;
-      font-size: 1.7rem; letter-spacing: -0.02em;
-    }
-    .brand .name b { color: var(--red); font-weight: 900; }
-    .brand .tag {
-      font-family: 'Inter', sans-serif; font-size: 0.6rem;
-      letter-spacing: 0.4em; color: var(--muted); margin-top: 3px;
-    }
-    .nav-links {
-      display: flex; gap: 34px; list-style: none;
-      font-size: 0.92rem; font-weight: 500;
-    }
-    .nav-links a { color: #d6d6da; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--red); }
-    .nav-cta {
-      background: var(--red); color: #fff;
-      padding: 12px 26px; border-radius: 8px;
-      font-weight: 700; font-size: 0.9rem;
-      display: inline-flex; align-items: center; gap: 8px;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .nav-cta:hover { background: var(--red-bright); transform: translateY(-2px); }
-    .burger { display: none; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
-
-    /* ===== HERO ===== */
-    .hero {
-      position: relative;
-      background:
-        linear-gradient(100deg, rgba(10,10,10,0.97) 26%, rgba(10,10,10,0.72) 42%, rgba(10,10,10,0.25) 56%, rgba(10,10,10,0.0) 78%),
-        url('images/top.jpeg');
-      background-size: cover;
-      background-position: center 18%;
-      overflow: hidden;
-    }
-    .hero::after {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
-      background: linear-gradient(to top, var(--bg), transparent);
-      pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 1280px; margin: 0 auto; padding: 110px 32px 130px;
-      position: relative; z-index: 2;
-    }
-    .hero-content { max-width: 560px; }
-    .hero-pill {
-      display: inline-block; background: var(--red); color: #fff;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
-      padding: 7px 16px; border-radius: 6px; margin-bottom: 26px;
-    }
-    .hero h1 {
-      font-size: clamp(2.5rem, 5.2vw, 4.3rem);
-      font-weight: 900; letter-spacing: -0.01em; margin-bottom: 26px;
-    }
-    .hero h1 .lg { color: var(--red); }
-    .hero-sub { color: #d2d2d6; font-size: 1.08rem; max-width: 480px; margin-bottom: 34px; }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-    .hero-checks { display: flex; gap: 28px; flex-wrap: wrap; }
-    .hero-checks span { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #d2d2d6; }
-    .hero-checks .ck { color: var(--red); font-weight: 900; }
-
-    .hero-visual { position: relative; display: flex; justify-content: flex-start; }
-    .hero-phone-wrap { position: relative; }
-    .hero-phone-float {
-      position: absolute; right: -28px; bottom: 40px; z-index: 3;
-      background: var(--red); color: #fff; text-align: center;
-      padding: 14px 22px; border-radius: 12px;
-      box-shadow: 0 16px 40px rgba(230,0,18,0.45);
-    }
-    .hero-phone-float .lbl { font-size: 0.7rem; opacity: 0.9; }
-    .hero-phone-float .big { font-size: 1.7rem; font-weight: 900; line-height: 1.1; }
-    .hero-phone-float .big small { font-size: 0.9rem; }
-    .hero-phone-float .ok { font-size: 0.72rem; }
-
-    /* ===== PHONE MOCKUP ===== */
-    .phone {
-      width: 280px; background: #000; border-radius: 38px;
-      padding: 12px; border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
-    }
-    .phone-screen {
-      background: #0e0e0e; border-radius: 28px; overflow: hidden;
-      padding: 16px 14px;
-    }
-    .ph-status { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); margin-bottom: 12px; }
-    .ph-greet { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .ph-greet strong { font-size: 0.92rem; }
-    .ph-greet .srch { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
-    .ph-card {
-      background: var(--panel2); border: 1px solid var(--line);
-      border-radius: 14px; padding: 12px; margin-bottom: 12px;
-    }
-    .ph-card .ph-label { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 7px; }
-    .ph-train { display: flex; gap: 10px; align-items: center; }
-    .ph-train .tx { flex: 1; }
-    .ph-train .tx b { font-size: 0.86rem; display: block; }
-    .ph-train .tx span { font-size: 0.66rem; color: var(--muted); }
-    .ph-train .thumb { width: 46px; height: 46px; border-radius: 8px; background: linear-gradient(135deg, #2a2a2a, #111); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-    .ph-btn { background: var(--red); color: #fff; text-align: center; font-size: 0.72rem; font-weight: 700; padding: 8px; border-radius: 8px; margin-top: 10px; }
-    .ph-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ph-ring {
-      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto;
-      background: conic-gradient(var(--red) 0% 78%, rgba(255,255,255,0.08) 78% 100%);
-      display: flex; align-items: center; justify-content: center; position: relative;
-    }
-    .ph-ring::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--panel2); }
-    .ph-ring b { position: relative; z-index: 1; font-size: 0.8rem; }
-    .ph-ring-cap { text-align: center; font-size: 0.58rem; color: var(--muted); margin-top: 5px; }
-    .ph-weight b { font-size: 1.3rem; font-weight: 900; color: var(--red); }
-    .ph-spark { height: 30px; margin-top: 6px; }
-    .ph-macro { display: flex; justify-content: space-between; font-size: 0.62rem; margin-top: 4px; }
-    .ph-macro .rem { color: var(--red); font-weight: 700; }
-
-    /* ===== STATS BAR ===== */
-    .stats {
-      position: relative;
-      background: linear-gradient(115deg, var(--red-dark), var(--red) 55%, #c70010);
-      padding: 46px 24px;
-      clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
-      margin-top: -30px;
-    }
-    .stats::before {
-      content: ''; position: absolute; inset: 0;
-      background: repeating-linear-gradient(125deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 60px);
-      pointer-events: none;
-    }
-    .stats-inner {
-      max-width: 1080px; margin: 0 auto;
-      display: flex; justify-content: space-around; align-items: center;
-      flex-wrap: wrap; gap: 24px; position: relative;
-    }
-    .stat {
-      display: flex; align-items: center; gap: 18px; color: #fff; text-align: left;
-    }
-    .stat .ic { font-size: 2.4rem; line-height: 1; }
-    .stat .lbl { font-size: 0.82rem; opacity: 0.92; }
-    .stat .num { font-size: 2.4rem; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
-    .stat .num small { font-size: 1.1rem; }
-    .stat .cap { font-size: 0.74rem; opacity: 0.9; }
-    .stat-div { width: 1px; align-self: stretch; background: rgba(255,255,255,0.3); }
-
-    /* ===== SECTION BASE ===== */
-    section.block { padding: 100px 0; position: relative; }
-    .bg-tex { position: relative; }
-    .bg-tex::before {
-      content: ''; position: absolute; inset: 0; z-index: 0;
-      background-size: cover; background-position: center;
-      opacity: 0.16; pointer-events: none;
-    }
-    .bg-tex > * { position: relative; z-index: 1; }
-    .tex1::before { background-image: url('images/section-background01.png'); }
-    .tex2::before { background-image: url('images/section-background02.png'); }
-    .tex3::before { background-image: url('images/section-background03.png'); }
-    .tex4::before { background-image: url('images/section-background04.png'); }
-
-    /* ===== FEATURES ===== */
-    .features-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
-      max-width: 1120px; margin: 0 auto;
-    }
-    .feat-card {
-      background: linear-gradient(160deg, rgba(28,28,28,0.92), rgba(16,16,16,0.92));
-      border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px 26px; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .feat-card:hover { transform: translateY(-6px); border-color: rgba(230,0,18,0.5); box-shadow: 0 18px 44px rgba(0,0,0,0.5); }
-    .feat-ic {
-      width: 60px; height: 60px; border-radius: 50%;
-      background: rgba(230,0,18,0.12); border: 1px solid rgba(230,0,18,0.4);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem; color: var(--red); margin-bottom: 20px;
-    }
-    .feat-card h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 12px; }
-    .feat-card p { color: var(--muted); font-size: 0.92rem; }
-
-    /* ===== HOW IT WORKS ===== */
-    .how {
-      background:
-        linear-gradient(90deg, var(--bg) 42%, rgba(13,13,13,0.5) 68%, rgba(13,13,13,0.2)),
-        url('images/image2.jpeg');
-      background-size: cover; background-position: center right;
-    }
-    .how-inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-    .how-head { max-width: 560px; }
-    .how-head .section-eyebrow { text-align: left; }
-    .how-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 900; margin-bottom: 18px; }
-    .how-head p { color: #cfcfd4; margin-bottom: 50px; }
-    .steps { max-width: 620px; display: flex; flex-direction: column; }
-    .step { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 0 0 38px; position: relative; }
-    .step:not(:last-child)::before {
-      content: ''; position: absolute; left: 9px; top: 20px; bottom: -6px;
-      width: 2px; background: rgba(230,0,18,0.35);
-    }
-    .step .dot {
-      width: 20px; height: 20px; border-radius: 50%; background: var(--red);
-      box-shadow: 0 0 0 5px rgba(230,0,18,0.18); position: relative; z-index: 1;
-    }
-    .step .num { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 3rem; color: var(--red); line-height: 1; grid-column: 1; margin-top: -8px; }
-    .step .stepwrap { display: grid; grid-template-columns: 24px 1fr; gap: 18px; align-items: start; }
-    .step h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
-    .step p { color: #cfcfd4; font-size: 0.95rem; }
-
-    /* ===== APP SCREEN ===== */
-    .appscreen .as-head { max-width: 560px; margin: 0 0 50px; }
-    .appscreen .section-eyebrow { text-align: left; }
-    .appscreen h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 900; margin-bottom: 16px; }
-    .appscreen .as-head p { color: var(--muted); }
-    .as-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
-      max-width: 1180px; margin: 0 auto;
-    }
-    .as-col { text-align: center; }
-    .as-title {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 0.92rem; font-weight: 700; margin-bottom: 18px;
-    }
-    .as-title::before, .as-title::after { content: ''; width: 14px; height: 2px; background: var(--red); transform: skewX(-35deg); }
-    .mini-phone {
-      background: #000; border-radius: 26px; padding: 8px;
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 24px 50px rgba(0,0,0,0.5);
-    }
-    .mini-screen { background: #0e0e0e; border-radius: 20px; padding: 12px 11px; min-height: 360px; text-align: left; }
-    .ms-bar { display: flex; justify-content: space-between; font-size: 0.55rem; color: var(--muted); margin-bottom: 10px; }
-    .ms-title { font-size: 0.74rem; font-weight: 700; margin-bottom: 12px; }
-    .ms-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 9px; margin-bottom: 9px; }
-    .ms-card .k { font-size: 0.56rem; color: var(--muted); }
-    .ms-card .v { font-size: 0.92rem; font-weight: 800; }
-    .ms-chart { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-bottom: 10px; }
-    .ms-chart i { flex: 1; border-radius: 2px 2px 0 0; background: rgba(255,255,255,0.18); display: block; }
-    .ms-chart i.on { background: var(--red); }
-    .ms-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
-    .ms-ring { width: 70px; height: 70px; border-radius: 50%; margin: 6px auto; background: conic-gradient(var(--red) 0% 78%, rgba(255,255,255,0.08) 78%); display: flex; align-items: center; justify-content: center; position: relative; }
-    .ms-ring::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #0e0e0e; }
-    .ms-ring b { position: relative; z-index: 1; font-size: 0.8rem; }
-    .ms-toggle { display: flex; gap: 4px; margin-bottom: 8px; }
-    .ms-toggle span { flex: 1; text-align: center; font-size: 0.58rem; padding: 4px; border-radius: 6px; background: rgba(255,255,255,0.05); color: var(--muted); }
-    .ms-toggle span.on { background: var(--red); color: #fff; }
-    .ms-menu { display: flex; align-items: center; gap: 9px; padding: 8px; background: var(--panel2); border-radius: 9px; margin-bottom: 7px; font-size: 0.66rem; }
-    .ms-menu .mi { width: 26px; height: 26px; border-radius: 6px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
-    .ms-menu b { display: block; }
-    .ms-menu .sub { color: var(--muted); font-size: 0.56rem; }
-    .ms-menu .ar { margin-left: auto; color: var(--muted); }
-    .ms-redbtn { background: var(--red); color: #fff; text-align: center; font-size: 0.66rem; font-weight: 700; padding: 9px; border-radius: 8px; margin-top: 6px; }
-    .ms-msg { font-size: 0.62rem; padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; max-width: 80%; }
-    .ms-msg.ai { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px 10px 10px 2px; }
-    .ms-msg.me { background: var(--red); color: #fff; margin-left: auto; border-radius: 10px 10px 2px 10px; }
-    .ms-input { display: flex; align-items: center; gap: 8px; margin-top: 8px; background: var(--panel2); border: 1px solid var(--line); border-radius: 20px; padding: 7px 12px; font-size: 0.6rem; color: var(--muted); }
-    .ms-input .send { margin-left: auto; color: var(--red); }
-
-    /* ===== PRICING ===== */
-    .pricing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1080px; margin: 0 auto; align-items: stretch; }
-    .price-card {
-      background: var(--panel); border: 1px solid var(--line);
-      border-radius: 16px; padding: 38px 30px; display: flex; flex-direction: column;
-      position: relative; transition: transform 0.25s;
-    }
-    .price-card:hover { transform: translateY(-5px); }
-    .price-card.feat { border: 1.5px solid var(--red); box-shadow: 0 20px 50px rgba(230,0,18,0.18); }
-    .price-tag {
-      position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-      background: var(--red); color: #fff; font-size: 0.74rem; font-weight: 700;
-      padding: 6px 20px; border-radius: 7px; white-space: nowrap;
-    }
-    .price-name { text-align: center; font-size: 1.15rem; font-weight: 700; margin-bottom: 18px; }
-    .price-val { text-align: center; font-size: 3rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
-    .price-val .per { font-size: 1rem; font-weight: 500; color: var(--muted); }
-    .price-desc { text-align: center; color: var(--muted); font-size: 0.86rem; margin: 16px 0 26px; }
-    .price-feats { list-style: none; display: flex; flex-direction: column; gap: 13px; margin-bottom: 30px; }
-    .price-feats li { display: flex; gap: 10px; font-size: 0.9rem; align-items: flex-start; }
-    .price-feats li::before { content: '✓'; color: var(--red); font-weight: 900; flex-shrink: 0; }
-    .price-card .btn { width: 100%; justify-content: center; margin-top: auto; }
-    .price-fine { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 10px; }
-    .pricing-note { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 36px; }
-
-    /* ===== TESTIMONIALS ===== */
-    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1080px; margin: 0 auto; }
-    .testi-card {
-      background: var(--panel); border: 1px solid var(--line);
-      border-radius: 16px; padding: 30px; position: relative;
-    }
-    .testi-stars { color: #ffc400; font-size: 0.95rem; margin-bottom: 16px; letter-spacing: 2px; }
-    .testi-card blockquote { color: #d2d2d6; font-size: 0.92rem; line-height: 1.8; margin-bottom: 22px; }
-    .testi-quote { position: absolute; right: 26px; bottom: 78px; color: var(--red); font-size: 2.4rem; font-weight: 900; font-family: Georgia, serif; line-height: 1; }
-    .testi-author { display: flex; align-items: center; gap: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
-    .testi-av { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #333, #111); border: 2px solid rgba(230,0,18,0.4); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
-    .testi-name { font-weight: 700; font-size: 0.96rem; }
-    .testi-role { font-size: 0.78rem; color: var(--muted); }
-    .testi-dots { display: flex; justify-content: center; gap: 9px; margin-top: 38px; }
-    .testi-dots i { width: 26px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.18); display: block; }
-    .testi-dots i.on { background: var(--red); }
-
-    /* ===== FAQ ===== */
-    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-    .faq-item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color 0.2s; }
-    .faq-item.open { border-color: rgba(230,0,18,0.5); }
-    .faq-q {
-      width: 100%; background: none; border: none; color: var(--text);
-      text-align: left; padding: 22px 26px; cursor: pointer;
-      display: flex; align-items: center; gap: 14px;
-      font-size: 1rem; font-weight: 700; font-family: inherit;
-    }
-    .faq-q .q { color: var(--red); font-family: 'Inter', sans-serif; font-weight: 900; }
-    .faq-q .plus { margin-left: auto; color: var(--red); font-size: 1.5rem; transition: transform 0.25s; }
-    .faq-item.open .faq-q .plus { transform: rotate(45deg); }
-    .faq-a { padding: 0 26px 22px 54px; color: var(--muted); font-size: 0.92rem; display: none; }
-    .faq-item.open .faq-a { display: block; }
-
-    /* ===== CTA ===== */
-    .cta {
-      position: relative; overflow: hidden;
-      background: var(--bg);
-      padding: 110px 0;
-    }
-    .cta-photo {
-      position: absolute; top: 0; right: 0; bottom: 0;
-      width: 56%;
-      background: url('images/smile.png') center 20% / cover no-repeat;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 42%);
-      z-index: 0;
-    }
-    .cta-inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
-    .cta h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 900; margin-bottom: 22px; max-width: 640px; }
-    .cta p { color: #d2d2d6; font-size: 1.08rem; max-width: 480px; margin-bottom: 34px; }
-    .cta .hero-checks { margin-top: 20px; }
-
-    /* ===== FOOTER ===== */
-    footer { background: #080808; border-top: 1px solid var(--line); padding: 64px 0 30px; }
-    .foot-inner {
-      max-width: 1180px; margin: 0 auto; padding: 0 32px;
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 36px;
-    }
-    .foot-brand .name { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 1.6rem; }
-    .foot-brand .name b { color: var(--red); }
-    .foot-brand .tag { font-family: 'Inter', sans-serif; font-size: 0.58rem; letter-spacing: 0.4em; color: var(--muted); margin: 4px 0 16px; }
-    .foot-brand p { color: var(--muted); font-size: 0.86rem; max-width: 260px; }
-    .foot-social { display: flex; gap: 12px; margin-top: 20px; }
-    .foot-social a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: #d2d2d6; transition: background 0.2s, border-color 0.2s; }
-    .foot-social a:hover { background: var(--red); border-color: var(--red); color: #fff; }
-    .foot-col h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 18px; }
-    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-    .foot-col a { color: var(--muted); font-size: 0.86rem; transition: color 0.2s; }
-    .foot-col a:hover { color: var(--red); }
-    .foot-bottom { max-width: 1180px; margin: 48px auto 0; padding: 24px 32px 0; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 0.8rem; }
-
-    /* ===== ANIMATION ===== */
-    .fade { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .fade.show { opacity: 1; transform: none; }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 1000px) {
-      .features-grid, .as-grid, .pricing-cards, .testi-grid { grid-template-columns: repeat(2, 1fr); }
-      .foot-inner { grid-template-columns: 1fr 1fr 1fr; }
-      .foot-brand { grid-column: 1 / -1; }
-    }
-    @media (max-width: 880px) {
-      .nav-links { display: none; }
-      .burger { display: block; }
-      .hero { background-position: center; }
-      .hero::before { content: ''; position: absolute; inset: 0; background: rgba(10,10,10,0.55); }
-      .hero-inner { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 80px; }
-      .hero-visual { display: none; }
-      .stats-inner { flex-direction: column; gap: 28px; }
-      .stat-div { display: none; }
-      .stat { width: 100%; max-width: 280px; justify-content: flex-start; }
-      .how { background-position: center; }
-      .how::before { content: ''; position: absolute; inset: 0; background: rgba(10,10,10,0.55); z-index: 0; }
-      .how-inner { position: relative; z-index: 1; }
-      .cta-photo { width: 100%; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 70%); mask-image: linear-gradient(to bottom, transparent 0%, #000 70%); opacity: 0.5; }
-    }
-    @media (max-width: 600px) {
-      .features-grid, .as-grid, .pricing-cards, .testi-grid { grid-template-columns: 1fr; }
-      .price-card.feat { transform: none; }
-      section.block { padding: 70px 0; }
-      .stats { clip-path: none; }
-      .as-grid { max-width: 320px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+  <!-- Lucide icons, license: images/lucide-LICENSE.txt -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" class="icon-source">
+  <symbol id="clipboard-list" viewBox="0 0 24 24">
+
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" />
+  </symbol>
+  <symbol id="chart-no-axes-combined" viewBox="0 0 24 24">
+
+  <path d="M12 16v5" />
+  <path d="M16 14v7" />
+  <path d="M20 10v11" />
+  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />
+  <path d="M4 18v3" />
+  <path d="M8 14v7" />
+  </symbol>
+  <symbol id="utensils" viewBox="0 0 24 24">
+
+  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+  <path d="M7 2v20" />
+  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+  </symbol>
+  <symbol id="scan-line" viewBox="0 0 24 24">
+
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" />
+  </symbol>
+  <symbol id="messages-square" viewBox="0 0 24 24">
+
+  <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+  <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+  </symbol>
+  <symbol id="users" viewBox="0 0 24 24">
+
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </symbol>
+  <symbol id="clock-3" viewBox="0 0 24 24">
+
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16.5 12" />
+  </symbol>
+  <symbol id="dumbbell" viewBox="0 0 24 24">
+
+  <path d="M14.4 14.4 9.6 9.6" />
+  <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" />
+  <path d="m21.5 21.5-1.4-1.4" />
+  <path d="M3.9 3.9 2.5 2.5" />
+  <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" />
+  </symbol>
+  <symbol id="calendar-days" viewBox="0 0 24 24">
+
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" />
+  </symbol>
+  <symbol id="activity" viewBox="0 0 24 24">
+
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+  </symbol>
+  <symbol id="battery-full" viewBox="0 0 24 24">
+
+  <rect width="16" height="10" x="2" y="7" rx="2" ry="2" />
+  <line x1="22" x2="22" y1="11" y2="13" />
+  <line x1="6" x2="6" y1="11" y2="13" />
+  <line x1="10" x2="10" y1="11" y2="13" />
+  <line x1="14" x2="14" y1="11" y2="13" />
+  </symbol>
+  <symbol id="signal" viewBox="0 0 24 24">
+
+  <path d="M2 20h.01" />
+  <path d="M7 20v-4" />
+  <path d="M12 20v-8" />
+  <path d="M17 20V8" />
+  <path d="M22 4v16" />
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+
+  <path d="M20 6 9 17l-5-5" />
+  </symbol>
+  <symbol id="arrow-up-right" viewBox="0 0 24 24">
+
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+  </symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24">
+
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24">
+
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+  </symbol>
+  <symbol id="x" viewBox="0 0 24 24">
+
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+  </symbol>
+  <symbol id="footprints" viewBox="0 0 24 24">
+
+  <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" />
+  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" />
+  <path d="M16 17h4" />
+  <path d="M4 13h4" />
+  </symbol>
+  <symbol id="timer" viewBox="0 0 24 24">
+
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+  </symbol>
+  <symbol id="camera" viewBox="0 0 24 24">
+
+  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+  <circle cx="12" cy="13" r="3" />
+  </symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24">
+
+  <circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" />
+  </symbol>
+</svg>
+  <a class="skip" href="#main">本文へ</a>
 
   <!-- ===== HEADER ===== -->
   <header>
-    <div class="nav">
-      <a href="#" class="brand">
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#top" class="brand">
         <span class="name"><b>AI</b>ron</span>
         <span class="tag">AI×TRAINER</span>
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="primary-nav">
         <li><a href="#features">特徴</a></li>
+        <li><a href="#how">使い方</a></li>
+        <li><a href="#screens">アプリ画面</a></li>
         <li><a href="#pricing">プラン・料金</a></li>
-        <li><a href="#testimonials">コーチ紹介</a></li>
-        <li><a href="#how">導入事例</a></li>
+        <li><a href="#testimonials">利用者の声</a></li>
         <li><a href="#faq">よくある質問</a></li>
       </ul>
-      <a href="#pricing" class="nav-cta">無料で始める <span>›</span></a>
-      <button class="burger" aria-label="メニュー">☰</button>
-    </div>
+      <a href="#pricing" class="nav-cta">料金を見る <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+      <button class="burger" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="メニューを開く"><svg class="icon" aria-hidden="true"><use href="#menu"></use></svg></button>
+    </nav>
   </header>
 
+  <main id="main">
   <!-- ===== HERO ===== -->
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-content">
-        <span class="hero-pill">AIパーソナルトレーニング</span>
-        <h1>あなただけの<br><span class="lg">AIトレーナー</span>が<br>理想の体を作る</h1>
-        <p class="hero-sub">AIがあなたの目標・体質・生活習慣を分析し、最適なトレーニングと食事を提案。いつでも、どこでも、あなた専属のコーチが伴走します。</p>
+        <p class="hero-pill">AIron / パーソナルトレーニング</p>
+        <h1>仕事帰りの30分に、<br><span class="lg">AIトレーナー</span>を。</h1>
+        <p class="hero-sub">ジムに着いたら、前回の重量と今日の種目がひと目でわかる。使える時間と器具に合わせて、その日のメニューを組みます。</p>
         <div class="hero-btns">
-          <a href="#pricing" class="btn btn-red">無料で始める（3分） <span class="arrow">›</span></a>
-          <a href="#how" class="btn btn-dark">▶ 今すぐ見る</a>
+          <a href="#pricing" class="btn btn-red">プランを比較する <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+          <a href="#screens" class="btn btn-dark">アプリ画面を見る <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"></use></svg></a>
         </div>
-        <div class="hero-checks">
-          <span><span class="ck">✓</span> クレジットカード不要</span>
-          <span><span class="ck">✓</span> いつでも解約OK</span>
-        </div>
+
       </div>
 
     </div>
@@ -517,71 +196,48 @@
   <!-- ===== STATS ===== -->
   <div class="stats">
     <div class="stats-inner">
-      <div class="stat">
-        <div class="ic">👥</div>
-        <div>
-          <div class="lbl">累計ユーザー数</div>
-          <div class="num">120,000<small>+</small></div>
-          <div class="cap">人突破！</div>
-        </div>
-      </div>
-      <div class="stat-div"></div>
-      <div class="stat">
-        <div class="ic">⭐</div>
-        <div>
-          <div class="lbl">ユーザー評価</div>
-          <div class="num">4.9 <small>★</small></div>
-          <div class="cap">高評価を獲得！</div>
-        </div>
-      </div>
-      <div class="stat-div"></div>
-      <div class="stat">
-        <div class="ic">🔥</div>
-        <div>
-          <div class="lbl">平均ダイエット実績</div>
-          <div class="num">-8.4<small>kg</small></div>
-          <div class="cap">※3ヶ月の平均値</div>
-        </div>
-      </div>
+      <div class="stat"><svg class="icon" aria-hidden="true"><use href="#dumbbell"></use></svg><div><div class="lbl">記録できること</div><strong>重量と回数</strong></div></div>
+      <div class="stat"><svg class="icon" aria-hidden="true"><use href="#clock-3"></use></svg><div><div class="lbl">この日のメニュー</div><strong>30分のジムトレ</strong></div></div>
+      <div class="stat"><svg class="icon" aria-hidden="true"><use href="#calendar-days"></use></svg><div><div class="lbl">プロの無料体験</div><strong>7日間</strong></div></div>
     </div>
   </div>
 
   <!-- ===== FEATURES ===== -->
   <section class="block bg-tex tex3" id="features">
     <div class="wrap">
-      <div class="section-eyebrow fade">FEATURES</div>
-      <h2 class="section-heading fade">AIが、あなたの専属コーチになる</h2>
-      <p class="section-lead fade">トレーニング・食事・メンタルまで、AIがあなたを総合サポート。続けられるから、結果につながります。</p>
+      <div class="section-eyebrow">FEATURES</div>
+      <h2 class="section-heading">ジムに行く日、使うもの。</h2>
+      <p class="section-lead">準備は移動中に。セットの合間には、重量と回数を少しずつ記録します。</p>
       <div class="features-grid">
-        <div class="feat-card fade">
-          <div class="feat-ic">👤</div>
-          <h3>パーソナライズされた分析</h3>
-          <p>AIが体質・目標・生活習慣を徹底分析。あなただけの最適プランを自動生成します。</p>
+        <div class="feat-card">
+          <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#clipboard-list"></use></svg></div>
+          <h3>通える日にメニューを組む</h3>
+          <p>曜日、空き時間、ジムにある器具を登録。残業で時間が減った日は、短いメニューに組み替えられます。</p>
         </div>
-        <div class="feat-card fade">
-          <div class="feat-ic">📊</div>
-          <h3>リアルタイム進捗トラッキング</h3>
-          <p>体重・体脂肪・トレーニング記録をリアルタイムで可視化。変化を見逃さず、効果を最大化します。</p>
+        <div class="feat-card">
+          <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#chart-no-axes-combined"></use></svg></div>
+          <h3>前回の重量を引き継ぐ</h3>
+          <p>種目を開くと、前回の重量と回数を表示。今日のセットと横に並べて確認できます。</p>
         </div>
-        <div class="feat-card fade">
-          <div class="feat-ic">🥗</div>
-          <h3>食事プラン自動生成</h3>
-          <p>目標や好みに合わせた食事プランを提案。カロリー計算や栄養バランスもAIが自動でサポートします。</p>
+        <div class="feat-card">
+          <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#utensils"></use></svg></div>
+          <h3>帰り道の食事を選ぶ</h3>
+          <p>自炊する日とコンビニに寄る日。それぞれの予算と食材に合わせて夕食の候補を出します。</p>
         </div>
-        <div class="feat-card fade">
-          <div class="feat-ic">🎥</div>
-          <h3>フォームチェックAI</h3>
-          <p>動画や写真をAIが解析し、フォームの改善ポイントを即時フィードバック。ケガ予防と効果向上をサポート。</p>
+        <div class="feat-card">
+          <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#scan-line"></use></svg></div>
+          <h3>フォームを見返す</h3>
+          <p>セットを横から撮影して保存。次のセットに入る前に、動きの気になる箇所を見返せます。</p>
         </div>
-        <div class="feat-card fade">
-          <div class="feat-ic">💬</div>
-          <h3>チャットコーチング</h3>
-          <p>24時間いつでも相談可能なAIコーチ。モチベーション維持や不安の解消まで、しっかり伴走します。</p>
+        <div class="feat-card">
+          <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#messages-square"></use></svg></div>
+          <h3>器具が空かないときに相談</h3>
+          <p>チャットに「ベンチが使えない」と入力。手元のダンベルでできる代わりの種目を確認します。</p>
         </div>
-        <div class="feat-card fade">
-          <div class="feat-ic">🏆</div>
-          <h3>チャレンジ＆コミュニティ</h3>
-          <p>目標達成チャレンジやイベントを定期開催。仲間と励まし合いながら、楽しく継続できます。</p>
+        <div class="feat-card">
+          <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#users"></use></svg></div>
+          <h3>仲間と練習日を共有する</h3>
+          <p>今週通う予定の日を仲間と共有。終わった日の記録には、お互いにひと言残せます。</p>
         </div>
       </div>
     </div>
@@ -590,39 +246,39 @@
   <!-- ===== HOW IT WORKS ===== -->
   <section class="block how" id="how">
     <div class="how-inner">
-      <div class="how-head fade">
+      <div class="how-head">
         <div class="section-eyebrow">HOW IT WORKS</div>
-        <h2>AIトレーニングは<br>たった<span class="red">3ステップ</span>で<br>始められる</h2>
-        <p>専属AIトレーナーが、あなたの目標達成までを徹底サポート。迷うことなく、最短で結果へ。</p>
+        <h2>最初の練習までの<br><span class="red">3ステップ</span></h2>
+        <p>最初に決めるのは、通える曜日と使える器具。2回目からは前回の練習記録が出発点です。</p>
       </div>
       <div class="steps">
-        <div class="step fade">
+        <div class="step">
           <div class="num">01</div>
           <div class="stepwrap">
             <span class="dot"></span>
             <div>
-              <h3>プロフィールを入力する</h3>
-              <p>年齢・性別・体重・運動経験・目標などを入力。AIがあなたに最適なトレーニングプランの土台を作ります。</p>
+              <h3>通える時間を登録</h3>
+              <p>たとえば「火曜と木曜、仕事帰りに30分」。運動経験と使える器具を一緒に登録します。</p>
             </div>
           </div>
         </div>
-        <div class="step fade">
+        <div class="step">
           <div class="num">02</div>
           <div class="stepwrap">
             <span class="dot"></span>
             <div>
-              <h3>AIがプランを作成・提案する</h3>
-              <p>AIがあなたの状態・目標に合わせて、最適なトレーニングメニューと食事プランを自動で作成。いつでも見直し・調整が可能です。</p>
+              <h3>今日の種目を確認</h3>
+              <p>移動中に種目、順番、セット数を確認。空いている器具に合わせて種目を入れ替えられます。</p>
             </div>
           </div>
         </div>
-        <div class="step fade">
+        <div class="step">
           <div class="num">03</div>
           <div class="stepwrap">
             <span class="dot"></span>
             <div>
-              <h3>毎日実行して、効果を出す</h3>
-              <p>アプリに記録しながら実行。進捗をリアルタイムで確認し、AIが常にプランを最適化。着実に理想へと導きます。</p>
+              <h3>最後のセットを記録</h3>
+              <p>重量と回数に、その日の手応えを一言添えて保存。次回は同じ種目の記録をすぐに呼び出せます。</p>
             </div>
           </div>
         </div>
@@ -631,81 +287,82 @@
   </section>
 
   <!-- ===== APP SCREEN ===== -->
-  <section class="block bg-tex tex2 appscreen">
+  <section class="block bg-tex tex2 appscreen" id="screens">
     <div class="wrap">
-      <div class="as-head fade">
+      <div class="as-head">
         <div class="section-eyebrow">APP SCREEN</div>
-        <h2>直感的なUIで<br>毎日続く</h2>
-        <p>シンプルでわかりやすいUI設計。誰でも直感的に使えるから、毎日のトレーニングがもっと楽しく、続きます。</p>
+        <h2>セットの合間に開く、4つの画面。</h2>
+        <p>ある木曜日の記録から。今週の運動時間、体重の推移、今日の種目、器具が空いていないときの相談を見られます。</p>
+      </div>
+      <div class="screen-picker" aria-label="表示するアプリ画面" role="group" hidden>
+        <button type="button" aria-controls="screen-1" aria-pressed="true">週の記録</button>
+        <button type="button" aria-controls="screen-2" aria-pressed="false">体重</button>
+        <button type="button" aria-controls="screen-3" aria-pressed="false">種目</button>
+        <button type="button" aria-controls="screen-4" aria-pressed="false">相談</button>
       </div>
       <div class="as-grid">
         <!-- 1 -->
-        <div class="as-col fade">
+        <div class="as-col" id="screen-1">
           <div class="as-title">進捗をひと目でチェック</div>
           <div class="mini-phone"><div class="mini-screen">
-            <div class="ms-bar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
-            <div class="ms-title">☰ ダッシュボード</div>
-            <div class="ms-chart">
-              <i style="height:40%"></i><i style="height:65%"></i><i class="on" style="height:90%"></i><i style="height:55%"></i><i style="height:70%"></i><i class="on" style="height:85%"></i><i style="height:45%"></i>
-            </div>
-            <div class="ms-card" style="font-size:0.56rem;color:var(--muted)">今週のトレーニング</div>
-            <div class="ms-2">
-              <div class="ms-card"><div class="k">消費カロリー</div><div class="v">1,320<span style="font-size:0.6rem">kcal</span></div></div>
-              <div class="ms-card"><div class="k">トレーニング時間</div><div class="v">4.5<span style="font-size:0.6rem">時間</span></div></div>
-            </div>
-            <div class="ms-card" style="display:flex;align-items:center;gap:10px">
-              <div class="ms-ring" style="width:48px;height:48px"><b style="font-size:0.62rem">78%</b></div>
-              <div style="font-size:0.58rem;color:var(--muted)">今週の<br>目標達成率</div>
-            </div>
-            <div class="ms-redbtn">詳細を見る ›</div>
+            <div class="ms-bar"><span>9:41</span><span><svg class="icon" aria-hidden="true"><use href="#signal"></use></svg><svg class="icon" aria-hidden="true"><use href="#battery-full"></use></svg></span></div>
+            <div class="ms-title">週間サマリー</div>
+            <p class="screen-period">6/8（月）– 6/14（日）</p>
+            <p class="screen-value">60 <small>分</small></p>
+            <figure class="bar-plot" aria-label="火曜30分、木曜30分。ほかの曜日は記録なし。">
+              <div><span>–</span><i class="rest"></i><small>月</small></div>
+              <div><span>30</span><i class="trained"></i><small>火</small></div>
+              <div><span>–</span><i class="rest"></i><small>水</small></div>
+              <div><span>30</span><i class="trained"></i><small>木</small></div>
+              <div><span>–</span><i class="rest"></i><small>金</small></div>
+              <div><span>–</span><i class="rest"></i><small>土</small></div>
+              <div><span>–</span><i class="rest"></i><small>日</small></div>
+            </figure>
+            <dl class="screen-list"><div><dt>今週の練習</dt><dd>2 回</dd></div><div><dt>1回の平均</dt><dd>30 分</dd></div></dl>
           </div></div>
         </div>
         <!-- 2 -->
-        <div class="as-col fade">
+        <div class="as-col" id="screen-2">
           <div class="as-title">体の変化を可視化</div>
           <div class="mini-phone"><div class="mini-screen">
-            <div class="ms-bar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
-            <div class="ms-title">📈 体組成の推移</div>
-            <div class="ms-toggle"><span>週</span><span class="on">月</span><span>年</span></div>
-            <div class="ms-ring"><b>-4.1kg</b></div>
-            <div style="text-align:center;font-size:0.56rem;color:var(--muted);margin-bottom:8px">体重変化（今月）</div>
-            <svg viewBox="0 0 120 40" preserveAspectRatio="none" style="width:100%;height:46px;margin-bottom:10px">
-              <polyline points="0,8 20,12 40,11 60,20 80,24 100,30 120,34" fill="none" stroke="#e60012" stroke-width="2"/>
+            <div class="ms-bar"><span>9:41</span><span><svg class="icon" aria-hidden="true"><use href="#signal"></use></svg><svg class="icon" aria-hidden="true"><use href="#battery-full"></use></svg></span></div>
+            <div class="ms-title">体重の記録</div>
+            <p class="screen-period">5/14 – 6/11 ・ 週平均</p>
+            <p class="screen-value">67.8 <small>kg</small></p>
+            <svg class="weight-plot" viewBox="0 0 220 105" role="img" aria-label="週平均体重は5月14日の68.4 kgから6月11日の67.8 kgに変化">
+              <path d="M28 16H205 M28 48H205 M28 80H205" stroke="#353539" fill="none"/>
+              <g fill="#bbb" font-size="9"><text x="0" y="19">68.5</text><text x="0" y="51">68.0</text><text x="0" y="83">67.5</text><text x="28" y="100">5/14</text><text x="181" y="100">6/11</text></g>
+              <polyline points="32,22 74,42 116,35 158,48 200,61" fill="none" stroke="#ff464f" stroke-width="3"/>
+              <g fill="#ff464f"><circle cx="32" cy="22" r="3"/><circle cx="74" cy="42" r="3"/><circle cx="116" cy="35" r="3"/><circle cx="158" cy="48" r="3"/><circle cx="200" cy="61" r="3"/></g>
             </svg>
-            <div class="ms-2">
-              <div class="ms-card"><div class="k">開始時</div><div class="v">68.3<span style="font-size:0.55rem">kg</span></div></div>
-              <div class="ms-card"><div class="k">現在</div><div class="v">64.2<span style="font-size:0.55rem">kg</span></div></div>
-            </div>
-            <div class="ms-redbtn">詳しく見る ›</div>
+            <dl class="screen-list"><div><dt>初週の平均</dt><dd>68.4 kg</dd></div><div><dt>4週間の変化</dt><dd>−0.6 kg</dd></div></dl>
           </div></div>
         </div>
         <!-- 3 -->
-        <div class="as-col fade">
+        <div class="as-col" id="screen-3">
           <div class="as-title">今日のメニューを確認</div>
           <div class="mini-phone"><div class="mini-screen">
-            <div class="ms-bar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
-            <div class="ms-title">☰ 今日のメニュー</div>
-            <div class="ms-menu"><span class="mi">🔥</span><div><b>ウォームアップ</b><span class="sub">5分</span></div></div>
-            <div class="ms-menu"><span class="mi">🦵</span><div><b>スクワット</b><span class="sub">4set × 10rep</span></div><span class="ar">›</span></div>
-            <div class="ms-menu"><span class="mi">💪</span><div><b>ベンチプレス</b><span class="sub">4set × 8rep</span></div><span class="ar">›</span></div>
-            <div class="ms-menu"><span class="mi">🏋️</span><div><b>デッドリフト</b><span class="sub">4set × 8rep</span></div><span class="ar">›</span></div>
-            <div class="ms-menu"><span class="mi">🧘</span><div><b>プランク</b><span class="sub">3set × 60秒</span></div><span class="ar">›</span></div>
-            <div class="ms-redbtn">トレーニングを開始</div>
+            <div class="ms-bar"><span>9:41</span><span><svg class="icon" aria-hidden="true"><use href="#signal"></use></svg><svg class="icon" aria-hidden="true"><use href="#battery-full"></use></svg></span></div>
+            <div class="ms-title">木曜のメニュー</div>
+            <p class="screen-period">6/11（木）・ 30分</p>
+            <div class="ms-menu"><svg class="icon" aria-hidden="true"><use href="#timer"></use></svg><div><b>準備運動</b><span class="sub">バイク ／ 5分</span></div></div>
+            <div class="ms-menu"><svg class="icon" aria-hidden="true"><use href="#dumbbell"></use></svg><div><b>フロアプレス</b><span class="sub">8 kg ／ 10回 × 3</span></div></div>
+            <div class="ms-menu"><svg class="icon" aria-hidden="true"><use href="#activity"></use></svg><div><b>ワンハンドロウ</b><span class="sub">10 kg ／ 左右8回 × 3</span></div></div>
+            <div class="ms-menu"><svg class="icon" aria-hidden="true"><use href="#footprints"></use></svg><div><b>クールダウン</b><span class="sub">ウォーキング ／ 5分</span></div></div>
+            <p class="screen-note">練習メモ：右手は最後の2回が重かった。</p>
           </div></div>
         </div>
         <!-- 4 -->
-        <div class="as-col fade">
+        <div class="as-col" id="screen-4">
           <div class="as-title">AIコーチとチャット</div>
           <div class="mini-phone"><div class="mini-screen">
-            <div class="ms-bar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
-            <div class="ms-title">← AIコーチ</div>
-            <div class="ms-msg ai">今日は調子どうですか？</div>
-            <div class="ms-msg me">膝が少し重いです…</div>
-            <div class="ms-msg ai">了解です。今日は下半身の負荷を少し調整しましょう。</div>
-            <div class="ms-msg ai">食事はどうでしたか？</div>
-            <div class="ms-msg me">高タンパクを意識しました！</div>
-            <div class="ms-msg ai">素晴らしいですね！この調子でいきましょう💪</div>
-            <div class="ms-input"><span>メッセージを入力…</span><span class="send">➤</span></div>
+            <div class="ms-bar"><span>9:41</span><span><svg class="icon" aria-hidden="true"><use href="#signal"></use></svg><svg class="icon" aria-hidden="true"><use href="#battery-full"></use></svg></span></div>
+            <div class="ms-title">コーチとの相談</div>
+            <p class="screen-period">6/11（木）・ 18:42</p>
+            <div class="ms-msg me">今日はベンチが空いていません。ダンベルは使えます。</div>
+            <div class="ms-msg ai">床で行うダンベルフロアプレスに変更できます。メニューに入れますか？</div>
+            <div class="ms-msg me">お願いします。前回と同じ8 kgで。</div>
+            <p class="screen-note">メニュー更新済み ・ 18:44</p>
           </div></div>
         </div>
       </div>
@@ -715,127 +372,120 @@
   <!-- ===== PRICING ===== -->
   <section class="block bg-tex tex4" id="pricing">
     <div class="wrap">
-      <div class="section-eyebrow fade">PRICING</div>
-      <h2 class="section-heading fade">シンプルな料金体系<br>（もちろん架空）</h2>
-      <p class="section-lead fade">すべてのプランにAIトレーニング・AI食事管理が含まれています</p>
+      <div class="section-eyebrow">PRICING</div>
+      <h2 class="section-heading">料金プラン</h2>
+      <p class="section-lead">練習の記録はフリーから。食事の相談や週ごとの振り返りはプロに含まれます。</p>
       <div class="pricing-cards">
-        <div class="price-card fade">
+        <div class="price-card">
           <div class="price-name">フリー</div>
           <div class="price-val">¥0<span class="per">/月</span></div>
-          <div class="price-desc">まずはAIを体験したい方へ</div>
+          <div class="price-desc">まずは練習を記録したい方へ</div>
           <ul class="price-feats">
-            <li>AIトレーニング（軽め）</li>
-            <li>AI食事アドバイス（簡易）</li>
+            <li>基本の種目メニュー</li>
+            <li>食事メモとアドバイス</li>
             <li>チャットサポート（制限あり）</li>
-            <li>基本データ記録</li>
+            <li>重量・回数の記録</li>
           </ul>
-          <a href="#" class="btn btn-dark">無料で始める</a>
+          <button class="btn btn-dark plan-choice" type="button" data-plan="フリー">このプランの内容を見る</button>
         </div>
-        <div class="price-card feat fade">
-          <span class="price-tag">👑 人気No.1</span>
+        <div class="price-card feat">
+          <span class="price-tag">7日間の無料体験</span>
           <div class="price-name">プロ</div>
           <div class="price-val">¥1,280<span class="per">/月</span></div>
-          <div class="price-desc">本格的に結果を出したい方へ</div>
+          <div class="price-desc">週ごとにメニューを見直したい方へ</div>
           <ul class="price-feats">
-            <li>AIトレーニング（最適化）</li>
-            <li>AI食事サポート（AI提案）</li>
+            <li>時間に合わせたメニュー変更</li>
+            <li>生活時間に合わせた食事プラン</li>
             <li>チャットサポート（無制限）</li>
-            <li>パーソナライズ分析</li>
-            <li>進捗レポート・可視化</li>
+            <li>種目別の記録比較</li>
+            <li>週ごとの練習レポート</li>
           </ul>
-          <a href="#" class="btn btn-red">7日間無料で試す</a>
+          <button class="btn btn-red plan-choice" type="button" data-plan="プロ">このプランの内容を見る</button>
           <div class="price-fine">※いつでも解約可能</div>
         </div>
-        <div class="price-card fade">
+        <div class="price-card">
           <div class="price-name">エリート</div>
           <div class="price-val">¥2,800<span class="per">/月</span></div>
-          <div class="price-desc">最速で理想を追求したい方へ</div>
+          <div class="price-desc">専属コーチにも相談したい方へ</div>
           <ul class="price-feats">
-            <li>AIトレーニング（高精度最適化）</li>
-            <li>AI食事サポート（完全パーソナル）</li>
+            <li>プロのトレーニング機能</li>
+            <li>個別の食事プラン</li>
             <li>専属コーチサポート</li>
-            <li>パフォーマンス分析（詳細）</li>
-            <li>優先サポート・特典あり</li>
+            <li>種目ごとの長期レポート</li>
+            <li>優先チャット相談</li>
           </ul>
-          <a href="#" class="btn btn-dark">プランを選択する</a>
+          <button class="btn btn-dark plan-choice" type="button" data-plan="エリート">このプランの内容を見る</button>
         </div>
       </div>
-      <p class="pricing-note fade">※表示価格はすべて税込です。　※内容は予告なく変更される場合があります。</p>
+      <p class="pricing-note">※表示価格はすべて税込です。　※内容は予告なく変更される場合があります。</p>
     </div>
   </section>
 
   <!-- ===== TESTIMONIALS ===== -->
   <section class="block bg-tex tex1" id="testimonials">
     <div class="wrap">
-      <div class="section-eyebrow fade">USER VOICE</div>
-      <h2 class="section-heading fade">架空のユーザーの声</h2>
-      <p class="section-lead fade">AIで変わって実感している方々のリアルな声をご紹介。</p>
+      <div class="section-eyebrow">USER VOICE</div>
+      <h2 class="section-heading">利用者の声</h2>
+      <p class="section-lead">通う時間も、続け方も違う3人の練習ノートから。</p>
       <div class="testi-grid">
-        <div class="testi-card fade">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote>AIが毎日の体調やトレーニングデータを見てメニューを自動で調整してくれるので、無理なく続けられています。2ヶ月で体脂肪率が-4.1kg達成できました！</blockquote>
-          <div class="testi-quote">”</div>
+        <div class="testi-card">
+          <blockquote>帰りの電車で今日の種目を開きます。ジムに着いてから前回の重量を思い出す時間が減りました。</blockquote>
           <div class="testi-author">
-            <div class="testi-av">🧑</div>
+            <img class="testi-av" src="images/member-1.jpg" width="56" height="56" alt="" loading="lazy">
             <div><div class="testi-name">鈴木 大地（28）</div><div class="testi-role">会社員</div></div>
           </div>
         </div>
-        <div class="testi-card fade">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote>食事のアドバイスが的確で、コンビニでも選びやすく助かっています。AIコーチのおかげで、リバウンドせずに-6kg達成！自信がつきました。</blockquote>
-          <div class="testi-quote">”</div>
+        <div class="testi-card">
+          <blockquote>夜勤の週は通える日がまちまちです。一日ずらしたとき、次のメニューも一緒に動かせるのが助かります。</blockquote>
           <div class="testi-author">
-            <div class="testi-av">👩</div>
+            <img class="testi-av" src="images/member-2.jpg" width="56" height="56" alt="" loading="lazy">
             <div><div class="testi-name">田中 美咲（24）</div><div class="testi-role">看護師</div></div>
           </div>
         </div>
-        <div class="testi-card fade">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote>フォームチェックAIが本当にすごい。自宅トレでも正しいフォームを意識できて、効率よく鍛えられます。忙しくても結果が出るのが嬉しいです！</blockquote>
-          <div class="testi-quote">”</div>
+        <div class="testi-card">
+          <blockquote>自宅のダンベルは2本だけ。持っている器具を最初に登録できるので、メニューをそのまま始められます。</blockquote>
           <div class="testi-author">
-            <div class="testi-av">🧑</div>
+            <img class="testi-av" src="images/member-3.jpg" width="56" height="56" alt="" loading="lazy">
             <div><div class="testi-name">山本 健太（33）</div><div class="testi-role">自営業</div></div>
           </div>
         </div>
       </div>
-      <div class="testi-dots"><i class="on"></i><i></i><i></i></div>
     </div>
   </section>
 
   <!-- ===== FAQ ===== -->
   <section class="block" id="faq">
     <div class="wrap">
-      <div class="section-eyebrow fade">FAQ</div>
-      <h2 class="section-heading fade" style="margin-bottom:48px">よくある質問</h2>
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-heading" style="margin-bottom:48px">よくある質問</h2>
       <div class="faq-list">
-        <div class="faq-item fade">
-          <button class="faq-q" onclick="toggleFaq(this)"><span class="q">Q.</span> AIトレーナーとは具体的にどのようなサービスですか？<span class="plus">+</span></button>
-          <div class="faq-a">AIがあなたの目標・体質・生活習慣を分析し、最適なトレーニングメニューと食事プランを自動で提案・調整するサービスです。専属コーチのように、毎日あなたに寄り添います。（架空のサービスです）</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q">Q.</span> AIトレーナーとは具体的にどのようなサービスですか？<span class="plus">+</span></button>
+          <div class="faq-a">通える曜日と器具を登録し、ジムで種目・重量・回数を記録するサービスです。次に同じ種目を開くと、前回の記録と今日のメニューを見比べられます。</div>
         </div>
-        <div class="faq-item fade">
-          <button class="faq-q" onclick="toggleFaq(this)"><span class="q">Q.</span> 初心者でも利用できますか？<span class="plus">+</span></button>
-          <div class="faq-a">もちろんです。最初のアンケートで運動経験を設定すると、AIがあなたのレベルに合わせた無理のないメニューを組み立てます。初心者から上級者まで対応しています。</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q">Q.</span> 初心者でも利用できますか？<span class="plus">+</span></button>
+          <div class="faq-a">初回に「ジムは初めて」を選べます。使う器具と種目を確認してから、重量と回数をひとつずつ記録していきます。</div>
         </div>
-        <div class="faq-item fade">
-          <button class="faq-q" onclick="toggleFaq(this)"><span class="q">Q.</span> トレーニングプランはどのくらいの頻度で更新されますか？<span class="plus">+</span></button>
-          <div class="faq-a">あなたの記録や進捗に応じて、AIが毎日プランを最適化します。週ごとに難易度や内容も自動で調整され、停滞を防ぎます。</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q">Q.</span> トレーニングプランはどのくらいの頻度で更新されますか？<span class="plus">+</span></button>
+          <div class="faq-a">練習を記録すると、次回のメニューに反映されます。予定が変わった日は、使える時間や器具を選び直せます。</div>
         </div>
-        <div class="faq-item fade">
-          <button class="faq-q" onclick="toggleFaq(this)"><span class="q">Q.</span> 食事サポートはどのように受けられますか？<span class="plus">+</span></button>
-          <div class="faq-a">目標カロリーや好みの食材を入力すると、AIが栄養バランスを考えた食事プランを提案します。コンビニや外食でも選びやすいアドバイスを受けられます。</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q">Q.</span> 食事サポートはどのように受けられますか？<span class="plus">+</span></button>
+          <div class="faq-a">帰りが遅い日は「コンビニで夕食」、自炊する日は冷蔵庫にある食材を入力。その日の予算と好みに合う候補を見比べられます。</div>
         </div>
-        <div class="faq-item fade">
-          <button class="faq-q" onclick="toggleFaq(this)"><span class="q">Q.</span> 無料体験では何ができますか？<span class="plus">+</span></button>
-          <div class="faq-a">プロプランの主要機能を7日間すべて無料でお試しいただけます。クレジットカードの登録も不要です。（架空の条件です）</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q">Q.</span> 無料体験では何ができますか？<span class="plus">+</span></button>
+          <div class="faq-a">プロプランの主要機能を7日間すべて無料でお試しいただけます。クレジットカードの登録も不要です。</div>
         </div>
-        <div class="faq-item fade">
-          <button class="faq-q" onclick="toggleFaq(this)"><span class="q">Q.</span> 解約やプラン変更は簡単にできますか？<span class="plus">+</span></button>
-          <div class="faq-a">アプリの設定画面から数タップで解約・変更が完了します。違約金は一切発生しません。（架空の話です）</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q">Q.</span> 解約やプラン変更は簡単にできますか？<span class="plus">+</span></button>
+          <div class="faq-a">アプリの設定画面から数タップで解約・変更が完了します。違約金は一切発生しません。</div>
         </div>
-        <div class="faq-item fade">
-          <button class="faq-q" onclick="toggleFaq(this)"><span class="q">Q.</span> どのようなデバイスや環境で利用できますか？<span class="plus">+</span></button>
-          <div class="faq-a">iOS / Android のスマートフォンに対応しています。ウェアラブルデバイスとの連携も可能です（架空の機能です）。</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q">Q.</span> どのようなデバイスや環境で利用できますか？<span class="plus">+</span></button>
+          <div class="faq-a">iOS / Android のスマートフォンに対応しています。ウェアラブルデバイスとの連携も可能です。</div>
         </div>
       </div>
     </div>
@@ -844,95 +494,27 @@
   <!-- ===== CTA ===== -->
   <section class="cta">
     <div class="cta-photo"></div>
-    <div class="cta-inner fade">
-      <h2>さあ、今日から<span class="red">変わろう</span><br>（理想のCTAです）</h2>
-      <p>AIが最適なトレーニング・食事・メンタル面まであなたの変化をトータルでサポートします。</p>
-      <a href="#" class="btn btn-red" style="font-size:1.05rem;padding:18px 34px">無料トライアルを始める（3分） <span class="arrow">›</span></a>
-      <div class="hero-checks">
-        <span><span class="ck">✓</span> クレジットカード不要</span>
-        <span><span class="ck">✓</span> いつでも解約OK</span>
-      </div>
+    <div class="cta-inner">
+      <h2>次のジムの日を、<br><span class="red">予定に入れる。</span></h2>
+      <p>まずは前回の種目と重量をひとつ。そこから次の練習が始まります。</p>
+      <a href="#pricing" class="btn btn-red">プランを選ぶ <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+
     </div>
   </section>
 
-  <!-- ===== FOOTER ===== -->
+  </main>
+  <dialog id="plan-detail" aria-labelledby="plan-title">
+    <form method="dialog"><button class="close" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#x"></use></svg></button></form>
+    <h2 id="plan-title"></h2><p class="plan-price"></p><ul class="plan-list"></ul>
+    <a class="btn btn-red" href="#screens">利用画面を見る <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+  </dialog>
   <footer>
-    <div class="foot-inner">
-      <div class="foot-brand">
-        <div class="name"><b>AI</b>ron</div>
-        <div class="tag">AI×TRAINER</div>
-        <p>AIの力で、あなたの理想の体と人生をサポートするパーソナルトレーニングサービス。</p>
-        <div class="foot-social">
-          <a href="#" aria-label="Twitter">𝕏</a>
-          <a href="#" aria-label="Instagram">📷</a>
-          <a href="#" aria-label="YouTube">▶</a>
-        </div>
-      </div>
-      <div class="foot-col">
-        <h4>サービス</h4>
-        <ul>
-          <li><a href="#features">特徴</a></li>
-          <li><a href="#features">機能一覧</a></li>
-          <li><a href="#how">ご利用の流れ</a></li>
-          <li><a href="#how">導入事例</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>プラン・料金</h4>
-        <ul>
-          <li><a href="#pricing">料金プラン</a></li>
-          <li><a href="#pricing">無料体験について</a></li>
-          <li><a href="#pricing">支払い方法</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>サポート</h4>
-        <ul>
-          <li><a href="#">お問い合わせ</a></li>
-          <li><a href="#">ヘルプセンター</a></li>
-          <li><a href="#">利用規約</a></li>
-          <li><a href="#">プライバシーポリシー</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>会社情報</h4>
-        <ul>
-          <li><a href="#">会社概要</a></li>
-          <li><a href="#">運営会社</a></li>
-          <li><a href="#">採用情報</a></li>
-          <li><a href="#">プレスリリース</a></li>
-        </ul>
-      </div>
+    <div class="wrap footer-line">
+      <a class="brand" href="#top"><span class="name"><b>AI</b>ron</span></a>
+      <a href="https://ridley08.github.io/portfolio/detail-website-03.html">制作について <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"></use></svg></a>
     </div>
-    <div class="foot-bottom">© 2025 AIron. All Rights Reserved.　|　本サイトはポートフォリオ用に制作した架空サービスのデモです。</div>
+    <p class="foot-bottom">AIronはポートフォリオ用の架空サービスです。料金・記録・利用者の声は設定例で、人物写真はイメージです。</p>
   </footer>
-
-  <script>
-    // FAQ toggle
-    function toggleFaq(btn) {
-      btn.closest('.faq-item').classList.toggle('open');
-    }
-
-    // Mobile nav toggle
-    document.querySelector('.burger').addEventListener('click', () => {
-      const links = document.querySelector('.nav-links');
-      const open = links.style.display === 'flex';
-      links.style.display = open ? '' : 'flex';
-      links.style.cssText = open ? '' : 'display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#0a0a0a;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.08);gap:16px;';
-    });
-
-    // Scroll fade-in
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          const d = parseInt(e.target.dataset.delay || 0);
-          setTimeout(() => e.target.classList.add('show'), d * 70);
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.fade').forEach((el, i) => { el.dataset.delay = i % 4; obs.observe(el); });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
