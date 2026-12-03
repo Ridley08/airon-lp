@@ -63,3 +63,36 @@ for (const button of document.querySelectorAll('.plan-choice')) {
   });
 }
 dialog.querySelector('a').addEventListener('click', () => dialog.close());
+
+const trial = document.getElementById('trial');
+const setForm = document.getElementById('trial-set');
+const result = document.getElementById('trial-result');
+const menuLink = trial.querySelector('.trial-menu');
+
+for (const trigger of document.querySelectorAll('[data-trial]')) {
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    setForm.reset();
+    setForm.hidden = false;
+    menuLink.hidden = true;
+    result.textContent = '';
+    trial.showModal();
+    document.getElementById('trial-title').focus();
+  });
+}
+setForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const { weight, reps } = setForm.elements;
+  const record = `${weight.valueAsNumber} kg × ${reps.valueAsNumber} 回`;
+  result.textContent = `${record}を記録しました。`;
+  document.getElementById('session-note').textContent = `体験の記録：フロアプレス 1セット目・${record}`;
+  setForm.hidden = true;
+  menuLink.hidden = false;
+  result.focus();
+});
+menuLink.addEventListener('click', () => {
+  trial.close();
+  selectedScreen = 'screen-3';
+  showScreen();
+  document.getElementById(selectedScreen).focus({ preventScroll: true });
+});

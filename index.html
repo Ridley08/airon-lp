@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body id="top">
   <!-- Lucide icons, license: images/lucide-LICENSE.txt -->
@@ -184,7 +184,7 @@
         <h1>仕事帰りの30分に、<br><span class="lg">AIトレーナー</span>を。</h1>
         <p class="hero-sub">ジムに着いたら、前回の重量と今日の種目がひと目でわかる。使える時間と器具に合わせて、その日のメニューを組みます。</p>
         <div class="hero-btns">
-          <a href="#pricing" class="btn btn-red">プランを比較する <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+          <a href="#pro-plan" class="btn btn-red" data-trial aria-haspopup="dialog">プロを7日間無料で試す</a>
           <a href="#screens" class="btn btn-dark">アプリ画面を見る <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"></use></svg></a>
         </div>
 
@@ -287,7 +287,7 @@
   </section>
 
   <!-- ===== APP SCREEN ===== -->
-  <section class="block bg-tex tex2 appscreen" id="screens">
+  <section class="block appscreen" id="screens">
     <div class="wrap">
       <div class="as-head">
         <div class="section-eyebrow">APP SCREEN</div>
@@ -339,7 +339,7 @@
           </div></div>
         </div>
         <!-- 3 -->
-        <div class="as-col" id="screen-3">
+        <div class="as-col" id="screen-3" tabindex="-1" role="group" aria-label="木曜のメニュー">
           <div class="as-title">今日のメニューを確認</div>
           <div class="mini-phone"><div class="mini-screen">
             <div class="ms-bar"><span>9:41</span><span><svg class="icon" aria-hidden="true"><use href="#signal"></use></svg><svg class="icon" aria-hidden="true"><use href="#battery-full"></use></svg></span></div>
@@ -349,7 +349,7 @@
             <div class="ms-menu"><svg class="icon" aria-hidden="true"><use href="#dumbbell"></use></svg><div><b>フロアプレス</b><span class="sub">8 kg ／ 10回 × 3</span></div></div>
             <div class="ms-menu"><svg class="icon" aria-hidden="true"><use href="#activity"></use></svg><div><b>ワンハンドロウ</b><span class="sub">10 kg ／ 左右8回 × 3</span></div></div>
             <div class="ms-menu"><svg class="icon" aria-hidden="true"><use href="#footprints"></use></svg><div><b>クールダウン</b><span class="sub">ウォーキング ／ 5分</span></div></div>
-            <p class="screen-note">練習メモ：右手は最後の2回が重かった。</p>
+            <p class="screen-note" id="session-note">練習メモ：右手は最後の2回が重かった。</p>
           </div></div>
         </div>
         <!-- 4 -->
@@ -370,7 +370,7 @@
   </section>
 
   <!-- ===== PRICING ===== -->
-  <section class="block bg-tex tex4" id="pricing">
+  <section class="block" id="pricing">
     <div class="wrap">
       <div class="section-eyebrow">PRICING</div>
       <h2 class="section-heading">料金プラン</h2>
@@ -379,16 +379,16 @@
         <div class="price-card">
           <div class="price-name">フリー</div>
           <div class="price-val">¥0<span class="per">/月</span></div>
-          <div class="price-desc">まずは練習を記録したい方へ</div>
+          <div class="price-desc">期限なし。練習の記録はずっと無料です。</div>
           <ul class="price-feats">
             <li>基本の種目メニュー</li>
             <li>食事メモとアドバイス</li>
             <li>チャットサポート（制限あり）</li>
             <li>重量・回数の記録</li>
           </ul>
-          <button class="btn btn-dark plan-choice" type="button" data-plan="フリー">このプランの内容を見る</button>
+          <button class="btn btn-dark plan-choice" type="button" data-plan="フリー">月額0円の内容を見る</button>
         </div>
-        <div class="price-card feat">
+        <div class="price-card feat" id="pro-plan">
           <span class="price-tag">7日間の無料体験</span>
           <div class="price-name">プロ</div>
           <div class="price-val">¥1,280<span class="per">/月</span></div>
@@ -400,8 +400,8 @@
             <li>種目別の記録比較</li>
             <li>週ごとの練習レポート</li>
           </ul>
-          <button class="btn btn-red plan-choice" type="button" data-plan="プロ">このプランの内容を見る</button>
-          <div class="price-fine">※いつでも解約可能</div>
+          <button class="btn btn-red" type="button" data-trial aria-haspopup="dialog">プロを7日間無料で試す</button>
+          <div class="price-fine">初回7日間・カード登録不要</div>
         </div>
         <div class="price-card">
           <div class="price-name">エリート</div>
@@ -422,7 +422,7 @@
   </section>
 
   <!-- ===== TESTIMONIALS ===== -->
-  <section class="block bg-tex tex1" id="testimonials">
+  <section class="block" id="testimonials">
     <div class="wrap">
       <div class="section-eyebrow">USER VOICE</div>
       <h2 class="section-heading">利用者の声</h2>
@@ -493,16 +493,35 @@
 
   <!-- ===== CTA ===== -->
   <section class="cta">
-    <div class="cta-photo"></div>
     <div class="cta-inner">
-      <h2>次のジムの日を、<br><span class="red">予定に入れる。</span></h2>
-      <p>まずは前回の種目と重量をひとつ。そこから次の練習が始まります。</p>
-      <a href="#pricing" class="btn btn-red">プランを選ぶ <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
-
+      <div>
+        <h2>次のジムの日を、<br>予定に入れる。</h2>
+        <p>まずは、1セットの記録から。</p>
+      </div>
+      <div class="cta-action">
+        <a href="#pro-plan" class="btn btn-red" data-trial aria-haspopup="dialog">プロを7日間無料で試す</a>
+        <small>初回7日間・カード登録不要</small>
+      </div>
     </div>
   </section>
 
   </main>
+  <dialog id="trial" aria-labelledby="trial-title" aria-describedby="trial-note">
+    <form method="dialog"><button class="close" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#x"></use></svg></button></form>
+    <p class="trial-label">プロプラン</p>
+    <h2 id="trial-title" tabindex="-1">7日間の無料体験</h2>
+    <p id="trial-note">登録・請求のない体験デモです。木曜のメニューから、最初の1セットを記録できます。</p>
+    <h3 class="trial-exercise">フロアプレス <small>1セット目</small></h3>
+    <form id="trial-set">
+      <div class="trial-fields">
+        <label>重量（kg）<input name="weight" type="number" min="0.5" max="200" step="0.5" required value="8"></label>
+        <label>回数（回）<input name="reps" type="number" min="1" max="100" step="1" required value="10"></label>
+      </div>
+      <button class="btn btn-red" type="submit">このセットを記録する</button>
+    </form>
+    <p id="trial-result" role="status" tabindex="-1"></p>
+    <a class="trial-menu" href="#screen-3" hidden>木曜のメニューを見る</a>
+  </dialog>
   <dialog id="plan-detail" aria-labelledby="plan-title">
     <form method="dialog"><button class="close" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#x"></use></svg></button></form>
     <h2 id="plan-title"></h2><p class="plan-price"></p><ul class="plan-list"></ul>
@@ -515,6 +534,6 @@
     </div>
     <p class="foot-bottom">AIronはポートフォリオ用の架空サービスです。料金・記録・利用者の声は設定例で、人物写真はイメージです。</p>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
